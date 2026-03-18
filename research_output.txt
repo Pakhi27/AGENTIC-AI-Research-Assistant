@@ -1,0 +1,12 @@
+{
+  "topic": "Cricket",
+  "summary": "Cricket is a bat-and-ball game played between two teams of eleven players, with the goal of scoring runs by hitting the ball and switching places, while the fielding team aims to prevent runs by dismissing batters.",
+  "sources": [
+    "Wikipedia via wiki_tool",
+    "DuckDuckGo via search_tool"
+  ],
+  "tools_used": [
+    "wiki_tool",
+    "search_tool"
+  ]
+}

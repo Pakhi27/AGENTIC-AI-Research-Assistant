@@ -1,0 +1,67 @@
+START
+  ↓
+Load Environment Variables (.env, GROQ_API_KEY, SSL cert)
+  ↓
+Initialize Tools (wiki_tool, search_tool, save_tool)
+  ↓
+Define Output Schema (ResearchResponse using Pydantic)
+  ↓
+Initialize LLMs (agent_llm + formatter_llm)
+  ↓
+Create Agent Prompt (STRICT tool usage rules)
+  ↓
+Create Tool-Calling Agent
+  ↓
+Wrap with AgentExecutor (handles execution + logging)
+  ↓
+User Enters Query
+  ↓
+research_with_tools() starts
+  ↓
+Attempt 1 → Send original query to agent
+  ↓
+invoke_with_retry() → calls AgentExecutor
+  ↓
+Agent Receives Query + Rules + Tools
+  ↓
+CALL wiki_tool(query)   ✅ (MANDATORY FIRST)
+  ↓
+Receive Wikipedia Data
+  ↓
+CALL search_tool(query) ✅ (MANDATORY SECOND)
+  ↓
+Receive Web Search Results
+  ↓
+Agent Combines Both Results
+  ↓
+Generate Research Summary (NO MEMORY USED)
+  ↓
+Store intermediate_steps (tool logs)
+  ↓
+Check → Were tools used?
+        ↓
+     YES → Continue
+     NO  → Retry with stronger prompt
+              ↓
+         Attempt 2 / Attempt 3
+              ↓
+         (Repeat same flow)
+  ↓
+Final Research Text Ready
+  ↓
+Extract Tools Used from intermediate_steps
+  ↓
+Pass Research Text → Formatter LLM
+  ↓
+Formatter Converts → Structured JSON
+  ↓
+Validate using PydanticOutputParser
+  ↓
+Save JSON → research_output.txt
+  ↓
+Print:
+   - Tools Used
+   - Raw Output
+   - Structured JSON
+  ↓
+END
